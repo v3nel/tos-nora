@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>NORA</title>
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="#A21CAF"/>
+  <rect x="96" y="372" width="320" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.35"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="220" fill="#FFFFFF">NO</text>
+</svg>

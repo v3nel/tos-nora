@@ -1,0 +1,76 @@
+{
+  "app_id": "nora",
+  "version": "1.4.15",
+  "license": "MIT",
+  "repository": "getnora/nora",
+  "tag": "1.4.15",
+  "index_digest": "sha256:5462aa8f0fbfc97a644337fb001e06e8286ea86b8b6978bad4ffe751611b8e61",
+  "resolved_on": "2026-12-17",
+  "registry": "https://registry-1.docker.io/v2/getnora/nora/manifests/1.4.15",
+  "user": "101:102",
+  "ui": true,
+  "host_ports": [
+    14000
+  ],
+  "support_url": "https://github.com/getnora-io/nora/issues",
+  "help_url": "https://v3nel.github.io/tos-nora/",
+  "platforms": {
+    "x86_64": {
+      "oci_architecture": "amd64",
+      "manifest_digest": "sha256:1aaa29b54d03ff1895143e140fc147aa91ba33b5225e9ac4a8adbadf6740416d"
+    },
+    "aarch64": {
+      "oci_architecture": "arm64",
+      "manifest_digest": "sha256:48863cd95a1529ddc77b20d34c3bde888a258755e3110c5518bd0811f0190508"
+    }
+  },
+  "image_config": {
+    "User": "nora",
+    "ExposedPorts": {
+      "4000/tcp": {}
+    },
+    "Volumes": {
+      "/data": {}
+    },
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "RUST_LOG=info",
+      "NORA_HOST=::",
+      "NORA_CONFIG_PATH=/etc/nora/config.toml"
+    ],
+    "Entrypoint": [
+      "/usr/local/bin/nora"
+    ],
+    "Cmd": [
+      "serve"
+    ],
+    "WorkingDir": "/",
+    "Healthcheck": {
+      "Test": [
+        "CMD",
+        "/usr/local/bin/nora",
+        "healthcheck"
+      ],
+      "Interval": 30000000000,
+      "Timeout": 5000000000,
+      "StartPeriod": 10000000000,
+      "Retries": 3
+    }
+  },
+  "notes": "Each package pins the per-architecture manifest digest (tag@sha256). index_digest is the multi-arch list. No TZ is set.",
+  "setup_image": {
+    "repository": "httpd",
+    "tag": "2.4.72-alpine",
+    "index_digest": "sha256:5f1037c652aeef1cba075073b478cccb3427c3926acf939f838f3eba33425b34",
+    "platforms": {
+      "x86_64": {
+        "oci_architecture": "amd64",
+        "manifest_digest": "sha256:53f4a610db4925afda1d4a41fd34e528961ca1584c86d03539c833984446b964"
+      },
+      "aarch64": {
+        "oci_architecture": "arm64",
+        "manifest_digest": "sha256:c9b60c287935f552424a811c12636cb4a4fb909911137a7547a7b6a3a47aa2df"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+This repository packages NORA for TerraMaster TOS 7.
+
+NORA: https://github.com/getnora-io/nora
+License of NORA: MIT. Copyright (c) 2026 The NORA Authors.
+The package does not modify or redistribute the application: it references the
+upstream Docker Hub image getnora/nora:1.4.15, pinned by digest.
+
+The packaging files in this repository (compose files, metadata, scripts,
+documentation) are MIT-licensed, see LICENSE.

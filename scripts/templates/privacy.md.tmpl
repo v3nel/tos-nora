@@ -1,0 +1,42 @@
+# Privacy policy — $name for TerraMaster TOS 7
+
+Last updated: $date. This policy covers the TOS 7 package of $name published by $publisher ($repo_url). The package runs the upstream application ($official_url) on your own NAS.
+
+## 1. Who is responsible
+
+The package is self-hosted. You, the owner of the NAS, are the only controller of the data the application stores. The package author ($publisher) does not run any server for this app and receives no data from your installation: no telemetry, no analytics and no crash reports are added by the package.
+
+## 2. What is stored, and where
+
+All data stays on your NAS, under the application data folder:
+
+$stored_md
+
+## 3. Retention period
+
+$retention Uninstalling the app keeps this folder unless you choose to delete the application data in the App Center; when you do, it is removed.
+
+## 4. Your rights (access, correction, export, deletion)
+
+Because the data is on your own device, you can exercise every right directly: read, copy or export the files in the application data folder with the TOS file manager, correct or delete records in the application itself, and erase everything by uninstalling the app with "delete data" (or by deleting the folder). If other people use your instance, you are responsible for answering their requests (GDPR articles 15 to 21 where they apply).
+
+## 5. Security measures
+
+$security_md
+- Keep the NAS and this app updated, use strong passwords, and do not expose the port to the Internet without a reverse proxy with HTTPS.
+
+## 6. Sharing with third parties
+
+The package itself shares nothing. Network connections made by the application:
+
+$network_md
+
+## 7. Deletion channel and contact
+
+- To delete all data: App Center → $name → Uninstall → choose to delete the application data, or delete the folder DockerAppData/$app_id in the file manager.
+- Questions about this package or this policy: open an issue at $repo_url/issues (no account data is needed; do not post personal data).
+- Questions about the application itself: $support_url
+
+## Résumé en français
+
+Toutes les données restent sur votre NAS, dans le dossier DockerAppData/$app_id. L'auteur du paquet ne reçoit aucune donnée (pas de télémétrie). Conservation : jusqu'à ce que vous les supprimiez. Vos droits (accès, rectification, export, suppression) s'exercent directement sur le NAS. Suppression : désinstaller l'app en choisissant de supprimer les données, ou supprimer le dossier. Contact : $repo_url/issues

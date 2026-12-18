@@ -1,0 +1,131 @@
+{
+  "app_id": "nora",
+  "name": "NORA",
+  "image": "getnora/nora",
+  "tag": "1.4.15",
+  "pkg_version": "1.4.15",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 The NORA Authors.",
+  "official_url": "https://github.com/getnora-io/nora",
+  "category": [
+    "Development_Tools",
+    "Web_Services"
+  ],
+  "uid": 101,
+  "gid": 102,
+  "ui": {
+    "host_port": 14000,
+    "container_port": 4000,
+    "protocol": "http",
+    "path": "/ui/"
+  },
+  "volumes": [
+    {
+      "host_subpath": "config",
+      "container_path": "/config",
+      "note": "config.toml, users.htpasswd and the generated admin-password (mode 600)"
+    },
+    {
+      "host_subpath": "data",
+      "container_path": "/data",
+      "note": "stored and cached artifacts, API tokens"
+    }
+  ],
+  "env": {
+    "NORA_CONFIG_PATH": "/config/config.toml",
+    "NORA_AUTH_ENABLED": "true",
+    "NORA_AUTH_HTPASSWD_FILE": "/config/users.htpasswd",
+    "NORA_AUTH_ADMIN_USERS": "admin",
+    "RUST_LOG": "info"
+  },
+  "setup": {
+    "image": "httpd",
+    "tag": "2.4.72-alpine",
+    "script": "if [ ! -s /config/users.htpasswd ]; then\n  umask 077\n  p=$(cat /proc/sys/kernel/random/uuid /proc/sys/kernel/random/uuid | tr -d '\\n-' | head -c 32)\n  printf '%s\\n' \"$p\" > /config/admin-password.tmp\n  /usr/local/apache2/bin/htpasswd -nbB admin \"$p\" > /config/users.htpasswd.tmp\n  mv /config/admin-password.tmp /config/admin-password\n  mv /config/users.htpasswd.tmp /config/users.htpasswd\nfi\n",
+    "volumes": [
+      "config"
+    ],
+    "ready_test": "test -s /config/users.htpasswd && test -s /config/admin-password"
+  },
+  "init_script": "if [ ! -s /config/config.toml ]; then\n  cp /etc/nora/config.toml /config/config.toml.tmp\n  mv /config/config.toml.tmp /config/config.toml\nfi\nexec /usr/local/bin/nora serve\n",
+  "healthcheck": "image",
+  "limits": {
+    "cpus": "1.0",
+    "memory": "512M"
+  },
+  "summary": {
+    "en-us": "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed.",
+    "fr-fr": "NORA est un registre d'artefacts auto-hébergé et un cache proxy en un seul petit binaire : Docker (OCI), Maven, npm, PyPI, Cargo, modules Go, fichiers bruts et plus, avec interface web, jetons d'API, règles de curation et journal d'audit. Aucune base de données n'est nécessaire.",
+    "zh-cn": "NORA 是自托管的制品仓库和代理缓存，只有一个小型二进制文件：支持 Docker (OCI)、Maven、npm、PyPI、Cargo、Go 模块、原始文件等，提供网页界面、API 令牌、审查规则和审计日志，无需数据库。",
+    "zh-hk": "NORA 是自行託管的製品倉庫和代理快取，只有一個小型二進位檔案：支援 Docker (OCI)、Maven、npm、PyPI、Cargo、Go 模組、原始檔案等，提供網頁介面、API 令牌、審查規則和稽核日誌，無需資料庫。"
+  },
+  "important": {
+    "en-us": "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app."
+  },
+  "features_en": [
+    "Registry and pull-through cache for Docker (OCI), Maven, npm, PyPI, Cargo, Go and raw files",
+    "Published packages are never replaced by an upstream package of the same name",
+    "Curation: allowlist, blocklist, minimum release age, quarantine",
+    "Web UI, API tokens with read/write/admin roles, audit log, Prometheus metrics",
+    "Authentication enabled by default in this package (htpasswd, bcrypt)"
+  ],
+  "usage_en": [
+    "On first start the package creates the user <code>admin</code> with a random password, stored in <code>config/admin-password</code> in the app data folder (DockerAppData/nora). Read it with the TOS file manager and sign in to the web UI at <code>http://&lt;NAS-IP&gt;:14000/ui/</code>.",
+    "Edit <code>config/config.toml</code> and set <code>public_url = \"http://&lt;NAS-IP&gt;:14000\"</code> so Docker, npm and other clients on your network get correct links, then restart the app.",
+    "Create API tokens in the web UI for CI or package managers. Examples: <code>npm config set registry http://&lt;NAS-IP&gt;:14000/npm/</code>, <code>pip install --index-url http://&lt;NAS-IP&gt;:14000/simple/ requests</code>.",
+    "To add users, append bcrypt lines to <code>config/users.htpasswd</code> (for example with <code>htpasswd -nbB user password</code>) and restart."
+  ],
+  "privacy": {
+    "stored": [
+      "Packages and images you publish, and copies of upstream packages cached through the proxy.",
+      "User names with bcrypt password hashes (users.htpasswd), API tokens, and an audit log of registry actions."
+    ],
+    "network": [
+      "When a client asks for a package that is not cached, NORA downloads it from the upstream registry of that format (for example Docker Hub, Maven Central, registry.npmjs.org, PyPI, crates.io, proxy.golang.org). Only the package name and version requested are sent.",
+      "No data is sent to the package author or to any analytics service."
+    ],
+    "security": [
+      "Authentication is enabled by default: a random admin password is generated on first start and stored with mode 600; passwords are stored as bcrypt hashes."
+    ]
+  },
+  "smoke": {
+    "path": "/health",
+    "status": [
+      200
+    ],
+    "timeout_s": 150,
+    "checks": [
+      {
+        "path": "/ui/",
+        "status": [
+          401
+        ]
+      },
+      {
+        "path": "/ui/",
+        "status": [
+          200
+        ],
+        "basic_auth": [
+          "admin",
+          "config/admin-password"
+        ]
+      },
+      {
+        "path": "/v2/",
+        "status": [
+          200
+        ],
+        "basic_auth": [
+          "admin",
+          "config/admin-password"
+        ]
+      }
+    ]
+  },
+  "publisher": "Venel",
+  "github_owner": "v3nel",
+  "support_url": "https://github.com/getnora-io/nora/issues",
+  "upstream_version": "1.4.15",
+  "extra_ports": []
+}

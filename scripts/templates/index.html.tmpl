@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$name for TerraMaster TOS 7 — help and privacy policy</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2937;background:#fff}
+h1{font-size:1.8em;margin-bottom:.2em}h2{margin-top:1.8em;border-bottom:1px solid #e5e7eb;padding-bottom:.2em}
+code,pre{background:#f3f4f6;border-radius:4px;padding:2px 5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+nav a{margin-right:14px}.muted{color:#6b7280;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>$name for TerraMaster TOS 7</h1>
+<p class="muted">Package $version (upstream $upstream_version) · publisher $publisher · license of the application: $license</p>
+<nav><a href="#usage">How to use</a><a href="#details">Technical details</a><a href="#privacy">Privacy policy</a><a href="#support">Support</a></nav>
+<p>$summary</p>
+<h2>Features</h2>
+<ul>
+$features
+</ul>
+<h2 id="usage">How to use</h2>
+<ol>
+<li>Install DockerEngine from the TOS App Center if it is not installed yet, then install $name.</li>
+<li>Open the app from the TOS desktop or go to <code>$web</code>.</li>
+$usage
+</ol>
+<h2 id="details">Technical details</h2>
+<ul>
+<li>Docker image: <code>$image</code> from Docker Hub, pinned by digest for x86_64 and aarch64.</li>
+<li>Runs as non-root UID:GID <code>$uid</code>; no privileged mode, no host network.</li>
+<li>Ports (NAS → container):<ul>
+$ports
+</ul></li>
+<li>Data folders (NAS → container):<ul>
+$volumes
+</ul></li>
+<li>No timezone is forced: the app uses the NAS timezone.</li>
+</ul>
+<h2 id="privacy">Privacy policy</h2>
+<p class="muted">Last updated: $date. The same text is kept in <a href="$repo_url/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+<h3>1. Who is responsible</h3>
+<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author ($publisher) runs no server for it and receives no data: no telemetry, analytics or crash reports are added.</p>
+<h3>2. What is stored, and where</h3>
+<ul>
+$stored
+</ul>
+<h3>3. Retention period</h3>
+<p>$retention Uninstalling keeps the data folder unless you choose to delete the application data; then it is removed.</p>
+<h3>4. Your rights</h3>
+<p>You can access, export, correct and delete the data directly: with the TOS file manager (folder DockerAppData/$app_id), inside the application, or by uninstalling with "delete data". If other people use your instance, you answer their requests (GDPR articles 15 to 21 where they apply).</p>
+<h3>5. Security measures</h3>
+<ul>
+$security
+<li>Keep the NAS and the app updated, use strong passwords, and do not expose the port to the Internet without an HTTPS reverse proxy.</li>
+</ul>
+<h3>6. Sharing with third parties</h3>
+<p>The package shares nothing. Network connections made by the application:</p>
+<ul>
+$network
+</ul>
+<h3>7. Deletion channel and contact</h3>
+<ul>
+<li>Delete all data: App Center → $name → Uninstall → delete application data, or delete DockerAppData/$app_id.</li>
+<li>Package or policy questions: <a href="$repo_url/issues">$repo_url/issues</a> (do not post personal data).</li>
+</ul>
+<h2 id="support">Support</h2>
+<ul>
+<li>Package: <a href="$repo_url">$repo_url</a></li>
+<li>Application (upstream): <a href="$official_url">$official_url</a> · issues: <a href="$support_url">$support_url</a></li>
+</ul>
+</body>
+</html>

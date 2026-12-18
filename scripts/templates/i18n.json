@@ -1,0 +1,262 @@
+{
+ "zh-cn": {
+  "oss": "开源软件，采用 {license} 许可证。",
+  "support": "支持：{support}",
+  "web": "网页界面：{web}",
+  "privacy": "隐私政策：{privacy}",
+  "nonroot": "以非 root 用户（UID {uid}）运行。",
+  "needs": "需要 DockerEngine。",
+  "pkg": "软件包 {pkg_version}（{name} {upstream_version}）。",
+  "data": "数据保存在应用数据目录 DockerAppData/{app_id}。"
+ },
+ "zh-hk": {
+  "oss": "開源軟件，採用 {license} 授權條款。",
+  "support": "支援：{support}",
+  "web": "網頁介面：{web}",
+  "privacy": "私隱政策：{privacy}",
+  "nonroot": "以非 root 使用者（UID {uid}）執行。",
+  "needs": "需要 DockerEngine。",
+  "pkg": "軟件包 {pkg_version}（{name} {upstream_version}）。",
+  "data": "資料儲存在應用程式資料目錄 DockerAppData/{app_id}。"
+ },
+ "en-us": {
+  "oss": "Open-source software, licensed under {license}.",
+  "support": "Support: {support}",
+  "web": "Web interface: {web}",
+  "privacy": "Privacy policy: {privacy}",
+  "nonroot": "Runs as a non-root user (UID {uid}).",
+  "needs": "Requires DockerEngine.",
+  "pkg": "Package {pkg_version} ({name} {upstream_version}).",
+  "data": "Data is stored in the application data folder DockerAppData/{app_id}."
+ },
+ "ko-kr": {
+  "oss": "오픈 소스 소프트웨어, {license} 라이선스.",
+  "support": "지원: {support}",
+  "web": "웹 인터페이스: {web}",
+  "privacy": "개인정보 처리방침: {privacy}",
+  "nonroot": "root가 아닌 사용자(UID {uid})로 실행됩니다.",
+  "needs": "DockerEngine이 필요합니다.",
+  "pkg": "패키지 {pkg_version} ({name} {upstream_version}).",
+  "data": "데이터는 앱 데이터 폴더 DockerAppData/{app_id}에 저장됩니다."
+ },
+ "ja-jp": {
+  "oss": "オープンソースソフトウェア（{license} ライセンス）。",
+  "support": "サポート：{support}",
+  "web": "Web インターフェース：{web}",
+  "privacy": "プライバシーポリシー：{privacy}",
+  "nonroot": "非 root ユーザー（UID {uid}）で実行されます。",
+  "needs": "DockerEngine が必要です。",
+  "pkg": "パッケージ {pkg_version}（{name} {upstream_version}）。",
+  "data": "データはアプリデータフォルダー DockerAppData/{app_id} に保存されます。"
+ },
+ "de-de": {
+  "oss": "Open-Source-Software unter der {license}-Lizenz.",
+  "support": "Support: {support}",
+  "web": "Weboberfläche: {web}",
+  "privacy": "Datenschutzerklärung: {privacy}",
+  "nonroot": "Läuft als Nicht-Root-Benutzer (UID {uid}).",
+  "needs": "Erfordert DockerEngine.",
+  "pkg": "Paket {pkg_version} ({name} {upstream_version}).",
+  "data": "Die Daten liegen im App-Datenordner DockerAppData/{app_id}."
+ },
+ "fr-fr": {
+  "oss": "Logiciel libre sous licence {license}.",
+  "support": "Assistance : {support}",
+  "web": "Interface web : {web}",
+  "privacy": "Politique de confidentialité : {privacy}",
+  "nonroot": "S'exécute avec un utilisateur non root (UID {uid}).",
+  "needs": "Nécessite DockerEngine.",
+  "pkg": "Paquet {pkg_version} ({name} {upstream_version}).",
+  "data": "Les données sont stockées dans le dossier de données de l'application DockerAppData/{app_id}."
+ },
+ "it-it": {
+  "oss": "Software open source con licenza {license}.",
+  "support": "Supporto: {support}",
+  "web": "Interfaccia web: {web}",
+  "privacy": "Informativa sulla privacy: {privacy}",
+  "nonroot": "Viene eseguito come utente non root (UID {uid}).",
+  "needs": "Richiede DockerEngine.",
+  "pkg": "Pacchetto {pkg_version} ({name} {upstream_version}).",
+  "data": "I dati sono salvati nella cartella dati dell'app DockerAppData/{app_id}."
+ },
+ "es-es": {
+  "oss": "Software de código abierto con licencia {license}.",
+  "support": "Soporte: {support}",
+  "web": "Interfaz web: {web}",
+  "privacy": "Política de privacidad: {privacy}",
+  "nonroot": "Se ejecuta como usuario no root (UID {uid}).",
+  "needs": "Requiere DockerEngine.",
+  "pkg": "Paquete {pkg_version} ({name} {upstream_version}).",
+  "data": "Los datos se guardan en la carpeta de datos de la aplicación DockerAppData/{app_id}."
+ },
+ "hu-hu": {
+  "oss": "Nyílt forráskódú szoftver, {license} licenc.",
+  "support": "Támogatás: {support}",
+  "web": "Webes felület: {web}",
+  "privacy": "Adatvédelmi irányelvek: {privacy}",
+  "nonroot": "Nem root felhasználóként fut (UID {uid}).",
+  "needs": "DockerEngine szükséges.",
+  "pkg": "Csomag {pkg_version} ({name} {upstream_version}).",
+  "data": "Az adatok az alkalmazás adatmappájában vannak: DockerAppData/{app_id}."
+ },
+ "pl-pl": {
+  "oss": "Oprogramowanie open source na licencji {license}.",
+  "support": "Wsparcie: {support}",
+  "web": "Interfejs WWW: {web}",
+  "privacy": "Polityka prywatności: {privacy}",
+  "nonroot": "Działa jako użytkownik inny niż root (UID {uid}).",
+  "needs": "Wymaga DockerEngine.",
+  "pkg": "Pakiet {pkg_version} ({name} {upstream_version}).",
+  "data": "Dane są przechowywane w folderze danych aplikacji DockerAppData/{app_id}."
+ },
+ "tr-tr": {
+  "oss": "{license} lisanslı açık kaynak yazılım.",
+  "support": "Destek: {support}",
+  "web": "Web arayüzü: {web}",
+  "privacy": "Gizlilik politikası: {privacy}",
+  "nonroot": "Root olmayan bir kullanıcıyla (UID {uid}) çalışır.",
+  "needs": "DockerEngine gerektirir.",
+  "pkg": "Paket {pkg_version} ({name} {upstream_version}).",
+  "data": "Veriler uygulama veri klasöründe saklanır: DockerAppData/{app_id}."
+ },
+ "ru-ru": {
+  "oss": "Программное обеспечение с открытым исходным кодом, лицензия {license}.",
+  "support": "Поддержка: {support}",
+  "web": "Веб-интерфейс: {web}",
+  "privacy": "Политика конфиденциальности: {privacy}",
+  "nonroot": "Работает от имени пользователя без прав root (UID {uid}).",
+  "needs": "Требуется DockerEngine.",
+  "pkg": "Пакет {pkg_version} ({name} {upstream_version}).",
+  "data": "Данные хранятся в папке данных приложения DockerAppData/{app_id}."
+ },
+ "pt-pt": {
+  "oss": "Software de código aberto com licença {license}.",
+  "support": "Suporte: {support}",
+  "web": "Interface web: {web}",
+  "privacy": "Política de privacidade: {privacy}",
+  "nonroot": "É executado como utilizador não root (UID {uid}).",
+  "needs": "Requer o DockerEngine.",
+  "pkg": "Pacote {pkg_version} ({name} {upstream_version}).",
+  "data": "Os dados são guardados na pasta de dados da aplicação DockerAppData/{app_id}."
+ },
+ "cs-cz": {
+  "oss": "Open-source software s licencí {license}.",
+  "support": "Podpora: {support}",
+  "web": "Webové rozhraní: {web}",
+  "privacy": "Zásady ochrany osobních údajů: {privacy}",
+  "nonroot": "Běží jako uživatel bez oprávnění root (UID {uid}).",
+  "needs": "Vyžaduje DockerEngine.",
+  "pkg": "Balíček {pkg_version} ({name} {upstream_version}).",
+  "data": "Data jsou uložena ve složce dat aplikace DockerAppData/{app_id}."
+ },
+ "da-dk": {
+  "oss": "Open source-software under {license}-licensen.",
+  "support": "Support: {support}",
+  "web": "Webgrænseflade: {web}",
+  "privacy": "Privatlivspolitik: {privacy}",
+  "nonroot": "Kører som en ikke-root-bruger (UID {uid}).",
+  "needs": "Kræver DockerEngine.",
+  "pkg": "Pakke {pkg_version} ({name} {upstream_version}).",
+  "data": "Data gemmes i appens datamappe DockerAppData/{app_id}."
+ },
+ "nl-nl": {
+  "oss": "Opensourcesoftware onder de {license}-licentie.",
+  "support": "Ondersteuning: {support}",
+  "web": "Webinterface: {web}",
+  "privacy": "Privacybeleid: {privacy}",
+  "nonroot": "Draait als niet-rootgebruiker (UID {uid}).",
+  "needs": "Vereist DockerEngine.",
+  "pkg": "Pakket {pkg_version} ({name} {upstream_version}).",
+  "data": "Gegevens staan in de app-gegevensmap DockerAppData/{app_id}."
+ },
+ "nb-no": {
+  "oss": "Åpen kildekode-programvare under {license}-lisensen.",
+  "support": "Støtte: {support}",
+  "web": "Webgrensesnitt: {web}",
+  "privacy": "Personvernerklæring: {privacy}",
+  "nonroot": "Kjører som en ikke-root-bruker (UID {uid}).",
+  "needs": "Krever DockerEngine.",
+  "pkg": "Pakke {pkg_version} ({name} {upstream_version}).",
+  "data": "Data lagres i appens datamappe DockerAppData/{app_id}."
+ },
+ "sv-se": {
+  "oss": "Programvara med öppen källkod under {license}-licensen.",
+  "support": "Support: {support}",
+  "web": "Webbgränssnitt: {web}",
+  "privacy": "Integritetspolicy: {privacy}",
+  "nonroot": "Körs som en användare utan root (UID {uid}).",
+  "needs": "Kräver DockerEngine.",
+  "pkg": "Paket {pkg_version} ({name} {upstream_version}).",
+  "data": "Data lagras i appens datamapp DockerAppData/{app_id}."
+ },
+ "el-gr": {
+  "oss": "Λογισμικό ανοιχτού κώδικα με άδεια {license}.",
+  "support": "Υποστήριξη: {support}",
+  "web": "Διεπαφή web: {web}",
+  "privacy": "Πολιτική απορρήτου: {privacy}",
+  "nonroot": "Εκτελείται ως χρήστης χωρίς δικαιώματα root (UID {uid}).",
+  "needs": "Απαιτεί DockerEngine.",
+  "pkg": "Πακέτο {pkg_version} ({name} {upstream_version}).",
+  "data": "Τα δεδομένα αποθηκεύονται στον φάκελο δεδομένων της εφαρμογής DockerAppData/{app_id}."
+ },
+ "ro-ro": {
+  "oss": "Software open source sub licența {license}.",
+  "support": "Asistență: {support}",
+  "web": "Interfață web: {web}",
+  "privacy": "Politica de confidențialitate: {privacy}",
+  "nonroot": "Rulează ca utilizator non-root (UID {uid}).",
+  "needs": "Necesită DockerEngine.",
+  "pkg": "Pachet {pkg_version} ({name} {upstream_version}).",
+  "data": "Datele sunt stocate în folderul de date al aplicației DockerAppData/{app_id}."
+ },
+ "th-th": {
+  "oss": "ซอฟต์แวร์โอเพนซอร์ส ใช้สัญญาอนุญาต {license}",
+  "support": "การสนับสนุน: {support}",
+  "web": "เว็บอินเทอร์เฟซ: {web}",
+  "privacy": "นโยบายความเป็นส่วนตัว: {privacy}",
+  "nonroot": "ทำงานด้วยผู้ใช้ที่ไม่ใช่ root (UID {uid})",
+  "needs": "ต้องใช้ DockerEngine",
+  "pkg": "แพ็กเกจ {pkg_version} ({name} {upstream_version})",
+  "data": "ข้อมูลถูกเก็บไว้ในโฟลเดอร์ข้อมูลแอป DockerAppData/{app_id}"
+ },
+ "vi-vn": {
+  "oss": "Phần mềm mã nguồn mở, giấy phép {license}.",
+  "support": "Hỗ trợ: {support}",
+  "web": "Giao diện web: {web}",
+  "privacy": "Chính sách quyền riêng tư: {privacy}",
+  "nonroot": "Chạy dưới người dùng không phải root (UID {uid}).",
+  "needs": "Cần DockerEngine.",
+  "pkg": "Gói {pkg_version} ({name} {upstream_version}).",
+  "data": "Dữ liệu được lưu trong thư mục dữ liệu ứng dụng DockerAppData/{app_id}."
+ },
+ "id-id": {
+  "oss": "Perangkat lunak sumber terbuka dengan lisensi {license}.",
+  "support": "Dukungan: {support}",
+  "web": "Antarmuka web: {web}",
+  "privacy": "Kebijakan privasi: {privacy}",
+  "nonroot": "Berjalan sebagai pengguna non-root (UID {uid}).",
+  "needs": "Memerlukan DockerEngine.",
+  "pkg": "Paket {pkg_version} ({name} {upstream_version}).",
+  "data": "Data disimpan di folder data aplikasi DockerAppData/{app_id}."
+ },
+ "ar-sa": {
+  "oss": "برنامج مفتوح المصدر بترخيص {license}.",
+  "support": "الدعم: {support}",
+  "web": "واجهة الويب: {web}",
+  "privacy": "سياسة الخصوصية: {privacy}",
+  "nonroot": "يعمل كمستخدم غير root (UID {uid}).",
+  "needs": "يتطلب DockerEngine.",
+  "pkg": "الحزمة {pkg_version} ({name} {upstream_version}).",
+  "data": "تُحفظ البيانات في مجلد بيانات التطبيق DockerAppData/{app_id}."
+ },
+ "he-il": {
+  "oss": "תוכנת קוד פתוח ברישיון {license}.",
+  "support": "תמיכה: {support}",
+  "web": "ממשק אינטרנט: {web}",
+  "privacy": "מדיניות פרטיות: {privacy}",
+  "nonroot": "פועל כמשתמש שאינו root (UID {uid}).",
+  "needs": "דורש DockerEngine.",
+  "pkg": "חבילה {pkg_version} ({name} {upstream_version}).",
+  "data": "הנתונים נשמרים בתיקיית נתוני האפליקציה DockerAppData/{app_id}."
+ }
+}

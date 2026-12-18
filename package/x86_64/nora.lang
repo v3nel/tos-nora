@@ -1,0 +1,181 @@
+[zh-cn]
+name = "NORA"
+auth = "Venel"
+descript = "NORA 是自托管的制品仓库和代理缓存，只有一个小型二进制文件：支持 Docker (OCI)、Maven、npm、PyPI、Cargo、Go 模块、原始文件等，提供网页界面、API 令牌、审查规则和审计日志，无需数据库。 开源软件，采用 MIT 许可证。 支持：https://github.com/getnora-io/nora/issues"
+release_note = "1. 软件包 1.4.15（NORA 1.4.15）。</br>2. 隐私政策：https://v3nel.github.io/tos-nora/</br>3. 网页界面：http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. 网页界面：http://<NAS-IP>:14000/ui/ 需要 DockerEngine。 以非 root 用户（UID 101）运行。 数据保存在应用数据目录 DockerAppData/nora。 隐私政策：https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[zh-hk]
+name = "NORA"
+auth = "Venel"
+descript = "NORA 是自行託管的製品倉庫和代理快取，只有一個小型二進位檔案：支援 Docker (OCI)、Maven、npm、PyPI、Cargo、Go 模組、原始檔案等，提供網頁介面、API 令牌、審查規則和稽核日誌，無需資料庫。 開源軟件，採用 MIT 授權條款。 支援：https://github.com/getnora-io/nora/issues"
+release_note = "1. 軟件包 1.4.15（NORA 1.4.15）。</br>2. 私隱政策：https://v3nel.github.io/tos-nora/</br>3. 網頁介面：http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. 網頁介面：http://<NAS-IP>:14000/ui/ 需要 DockerEngine。 以非 root 使用者（UID 101）執行。 資料儲存在應用程式資料目錄 DockerAppData/nora。 私隱政策：https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[en-us]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Open-source software, licensed under MIT. Support: https://github.com/getnora-io/nora/issues"
+release_note = "1. Package 1.4.15 (NORA 1.4.15).</br>2. Privacy policy: https://v3nel.github.io/tos-nora/</br>3. Web interface: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Web interface: http://<NAS-IP>:14000/ui/ Requires DockerEngine. Runs as a non-root user (UID 101). Data is stored in the application data folder DockerAppData/nora. Privacy policy: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[ko-kr]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. 오픈 소스 소프트웨어, MIT 라이선스. 지원: https://github.com/getnora-io/nora/issues"
+release_note = "1. 패키지 1.4.15 (NORA 1.4.15).</br>2. 개인정보 처리방침: https://v3nel.github.io/tos-nora/</br>3. 웹 인터페이스: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. 웹 인터페이스: http://<NAS-IP>:14000/ui/ DockerEngine이 필요합니다. root가 아닌 사용자(UID 101)로 실행됩니다. 데이터는 앱 데이터 폴더 DockerAppData/nora에 저장됩니다. 개인정보 처리방침: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[ja-jp]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. オープンソースソフトウェア（MIT ライセンス）。 サポート：https://github.com/getnora-io/nora/issues"
+release_note = "1. パッケージ 1.4.15（NORA 1.4.15）。</br>2. プライバシーポリシー：https://v3nel.github.io/tos-nora/</br>3. Web インターフェース：http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Web インターフェース：http://<NAS-IP>:14000/ui/ DockerEngine が必要です。 非 root ユーザー（UID 101）で実行されます。 データはアプリデータフォルダー DockerAppData/nora に保存されます。 プライバシーポリシー：https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[de-de]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Open-Source-Software unter der MIT-Lizenz. Support: https://github.com/getnora-io/nora/issues"
+release_note = "1. Paket 1.4.15 (NORA 1.4.15).</br>2. Datenschutzerklärung: https://v3nel.github.io/tos-nora/</br>3. Weboberfläche: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Weboberfläche: http://<NAS-IP>:14000/ui/ Erfordert DockerEngine. Läuft als Nicht-Root-Benutzer (UID 101). Die Daten liegen im App-Datenordner DockerAppData/nora. Datenschutzerklärung: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[fr-fr]
+name = "NORA"
+auth = "Venel"
+descript = "NORA est un registre d'artefacts auto-hébergé et un cache proxy en un seul petit binaire : Docker (OCI), Maven, npm, PyPI, Cargo, modules Go, fichiers bruts et plus, avec interface web, jetons d'API, règles de curation et journal d'audit. Aucune base de données n'est nécessaire. Logiciel libre sous licence MIT. Assistance : https://github.com/getnora-io/nora/issues"
+release_note = "1. Paquet 1.4.15 (NORA 1.4.15).</br>2. Politique de confidentialité : https://v3nel.github.io/tos-nora/</br>3. Interface web : http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interface web : http://<NAS-IP>:14000/ui/ Nécessite DockerEngine. S'exécute avec un utilisateur non root (UID 101). Les données sont stockées dans le dossier de données de l'application DockerAppData/nora. Politique de confidentialité : https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[it-it]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Software open source con licenza MIT. Supporto: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pacchetto 1.4.15 (NORA 1.4.15).</br>2. Informativa sulla privacy: https://v3nel.github.io/tos-nora/</br>3. Interfaccia web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interfaccia web: http://<NAS-IP>:14000/ui/ Richiede DockerEngine. Viene eseguito come utente non root (UID 101). I dati sono salvati nella cartella dati dell'app DockerAppData/nora. Informativa sulla privacy: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[es-es]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Software de código abierto con licencia MIT. Soporte: https://github.com/getnora-io/nora/issues"
+release_note = "1. Paquete 1.4.15 (NORA 1.4.15).</br>2. Política de privacidad: https://v3nel.github.io/tos-nora/</br>3. Interfaz web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interfaz web: http://<NAS-IP>:14000/ui/ Requiere DockerEngine. Se ejecuta como usuario no root (UID 101). Los datos se guardan en la carpeta de datos de la aplicación DockerAppData/nora. Política de privacidad: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[hu-hu]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Nyílt forráskódú szoftver, MIT licenc. Támogatás: https://github.com/getnora-io/nora/issues"
+release_note = "1. Csomag 1.4.15 (NORA 1.4.15).</br>2. Adatvédelmi irányelvek: https://v3nel.github.io/tos-nora/</br>3. Webes felület: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webes felület: http://<NAS-IP>:14000/ui/ DockerEngine szükséges. Nem root felhasználóként fut (UID 101). Az adatok az alkalmazás adatmappájában vannak: DockerAppData/nora. Adatvédelmi irányelvek: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[pl-pl]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Oprogramowanie open source na licencji MIT. Wsparcie: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pakiet 1.4.15 (NORA 1.4.15).</br>2. Polityka prywatności: https://v3nel.github.io/tos-nora/</br>3. Interfejs WWW: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interfejs WWW: http://<NAS-IP>:14000/ui/ Wymaga DockerEngine. Działa jako użytkownik inny niż root (UID 101). Dane są przechowywane w folderze danych aplikacji DockerAppData/nora. Polityka prywatności: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[tr-tr]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. MIT lisanslı açık kaynak yazılım. Destek: https://github.com/getnora-io/nora/issues"
+release_note = "1. Paket 1.4.15 (NORA 1.4.15).</br>2. Gizlilik politikası: https://v3nel.github.io/tos-nora/</br>3. Web arayüzü: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Web arayüzü: http://<NAS-IP>:14000/ui/ DockerEngine gerektirir. Root olmayan bir kullanıcıyla (UID 101) çalışır. Veriler uygulama veri klasöründe saklanır: DockerAppData/nora. Gizlilik politikası: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[ru-ru]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Программное обеспечение с открытым исходным кодом, лицензия MIT. Поддержка: https://github.com/getnora-io/nora/issues"
+release_note = "1. Пакет 1.4.15 (NORA 1.4.15).</br>2. Политика конфиденциальности: https://v3nel.github.io/tos-nora/</br>3. Веб-интерфейс: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Веб-интерфейс: http://<NAS-IP>:14000/ui/ Требуется DockerEngine. Работает от имени пользователя без прав root (UID 101). Данные хранятся в папке данных приложения DockerAppData/nora. Политика конфиденциальности: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[pt-pt]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Software de código aberto com licença MIT. Suporte: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pacote 1.4.15 (NORA 1.4.15).</br>2. Política de privacidade: https://v3nel.github.io/tos-nora/</br>3. Interface web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interface web: http://<NAS-IP>:14000/ui/ Requer o DockerEngine. É executado como utilizador não root (UID 101). Os dados são guardados na pasta de dados da aplicação DockerAppData/nora. Política de privacidade: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[cs-cz]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Open-source software s licencí MIT. Podpora: https://github.com/getnora-io/nora/issues"
+release_note = "1. Balíček 1.4.15 (NORA 1.4.15).</br>2. Zásady ochrany osobních údajů: https://v3nel.github.io/tos-nora/</br>3. Webové rozhraní: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webové rozhraní: http://<NAS-IP>:14000/ui/ Vyžaduje DockerEngine. Běží jako uživatel bez oprávnění root (UID 101). Data jsou uložena ve složce dat aplikace DockerAppData/nora. Zásady ochrany osobních údajů: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[da-dk]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Open source-software under MIT-licensen. Support: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pakke 1.4.15 (NORA 1.4.15).</br>2. Privatlivspolitik: https://v3nel.github.io/tos-nora/</br>3. Webgrænseflade: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webgrænseflade: http://<NAS-IP>:14000/ui/ Kræver DockerEngine. Kører som en ikke-root-bruger (UID 101). Data gemmes i appens datamappe DockerAppData/nora. Privatlivspolitik: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[nl-nl]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Opensourcesoftware onder de MIT-licentie. Ondersteuning: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pakket 1.4.15 (NORA 1.4.15).</br>2. Privacybeleid: https://v3nel.github.io/tos-nora/</br>3. Webinterface: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webinterface: http://<NAS-IP>:14000/ui/ Vereist DockerEngine. Draait als niet-rootgebruiker (UID 101). Gegevens staan in de app-gegevensmap DockerAppData/nora. Privacybeleid: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[nb-no]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Åpen kildekode-programvare under MIT-lisensen. Støtte: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pakke 1.4.15 (NORA 1.4.15).</br>2. Personvernerklæring: https://v3nel.github.io/tos-nora/</br>3. Webgrensesnitt: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webgrensesnitt: http://<NAS-IP>:14000/ui/ Krever DockerEngine. Kjører som en ikke-root-bruker (UID 101). Data lagres i appens datamappe DockerAppData/nora. Personvernerklæring: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[sv-se]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Programvara med öppen källkod under MIT-licensen. Support: https://github.com/getnora-io/nora/issues"
+release_note = "1. Paket 1.4.15 (NORA 1.4.15).</br>2. Integritetspolicy: https://v3nel.github.io/tos-nora/</br>3. Webbgränssnitt: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Webbgränssnitt: http://<NAS-IP>:14000/ui/ Kräver DockerEngine. Körs som en användare utan root (UID 101). Data lagras i appens datamapp DockerAppData/nora. Integritetspolicy: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[el-gr]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Λογισμικό ανοιχτού κώδικα με άδεια MIT. Υποστήριξη: https://github.com/getnora-io/nora/issues"
+release_note = "1. Πακέτο 1.4.15 (NORA 1.4.15).</br>2. Πολιτική απορρήτου: https://v3nel.github.io/tos-nora/</br>3. Διεπαφή web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Διεπαφή web: http://<NAS-IP>:14000/ui/ Απαιτεί DockerEngine. Εκτελείται ως χρήστης χωρίς δικαιώματα root (UID 101). Τα δεδομένα αποθηκεύονται στον φάκελο δεδομένων της εφαρμογής DockerAppData/nora. Πολιτική απορρήτου: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[ro-ro]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Software open source sub licența MIT. Asistență: https://github.com/getnora-io/nora/issues"
+release_note = "1. Pachet 1.4.15 (NORA 1.4.15).</br>2. Politica de confidențialitate: https://v3nel.github.io/tos-nora/</br>3. Interfață web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Interfață web: http://<NAS-IP>:14000/ui/ Necesită DockerEngine. Rulează ca utilizator non-root (UID 101). Datele sunt stocate în folderul de date al aplicației DockerAppData/nora. Politica de confidențialitate: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[th-th]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. ซอฟต์แวร์โอเพนซอร์ส ใช้สัญญาอนุญาต MIT การสนับสนุน: https://github.com/getnora-io/nora/issues"
+release_note = "1. แพ็กเกจ 1.4.15 (NORA 1.4.15)</br>2. นโยบายความเป็นส่วนตัว: https://v3nel.github.io/tos-nora/</br>3. เว็บอินเทอร์เฟซ: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. เว็บอินเทอร์เฟซ: http://<NAS-IP>:14000/ui/ ต้องใช้ DockerEngine ทำงานด้วยผู้ใช้ที่ไม่ใช่ root (UID 101) ข้อมูลถูกเก็บไว้ในโฟลเดอร์ข้อมูลแอป DockerAppData/nora นโยบายความเป็นส่วนตัว: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[vi-vn]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Phần mềm mã nguồn mở, giấy phép MIT. Hỗ trợ: https://github.com/getnora-io/nora/issues"
+release_note = "1. Gói 1.4.15 (NORA 1.4.15).</br>2. Chính sách quyền riêng tư: https://v3nel.github.io/tos-nora/</br>3. Giao diện web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Giao diện web: http://<NAS-IP>:14000/ui/ Cần DockerEngine. Chạy dưới người dùng không phải root (UID 101). Dữ liệu được lưu trong thư mục dữ liệu ứng dụng DockerAppData/nora. Chính sách quyền riêng tư: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[id-id]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. Perangkat lunak sumber terbuka dengan lisensi MIT. Dukungan: https://github.com/getnora-io/nora/issues"
+release_note = "1. Paket 1.4.15 (NORA 1.4.15).</br>2. Kebijakan privasi: https://v3nel.github.io/tos-nora/</br>3. Antarmuka web: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. Antarmuka web: http://<NAS-IP>:14000/ui/ Memerlukan DockerEngine. Berjalan sebagai pengguna non-root (UID 101). Data disimpan di folder data aplikasi DockerAppData/nora. Kebijakan privasi: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[ar-sa]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. برنامج مفتوح المصدر بترخيص MIT. الدعم: https://github.com/getnora-io/nora/issues"
+release_note = "1. الحزمة 1.4.15 (NORA 1.4.15).</br>2. سياسة الخصوصية: https://v3nel.github.io/tos-nora/</br>3. واجهة الويب: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. واجهة الويب: http://<NAS-IP>:14000/ui/ يتطلب DockerEngine. يعمل كمستخدم غير root (UID 101). تُحفظ البيانات في مجلد بيانات التطبيق DockerAppData/nora. سياسة الخصوصية: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."
+
+[he-il]
+name = "NORA"
+auth = "Venel"
+descript = "NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed. תוכנת קוד פתוח ברישיון MIT. תמיכה: https://github.com/getnora-io/nora/issues"
+release_note = "1. חבילה 1.4.15 (NORA 1.4.15).</br>2. מדיניות פרטיות: https://v3nel.github.io/tos-nora/</br>3. ממשק אינטרנט: http://<NAS-IP>:14000/ui/"
+important = "Sign in as admin with the password written on first start to config/admin-password in the app data folder (mode 600, UID 101). For clients on other computers, set public_url in config/config.toml to http://<NAS-IP>:14000 and restart the app. ממשק אינטרנט: http://<NAS-IP>:14000/ui/ דורש DockerEngine. פועל כמשתמש שאינו root (UID 101). הנתונים נשמרים בתיקיית נתוני האפליקציה DockerAppData/nora. מדיניות פרטיות: https://v3nel.github.io/tos-nora/ Copyright (c) 2026 The NORA Authors."

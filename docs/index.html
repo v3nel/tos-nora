@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORA for TerraMaster TOS 7 — help and privacy policy</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2937;background:#fff}
+h1{font-size:1.8em;margin-bottom:.2em}h2{margin-top:1.8em;border-bottom:1px solid #e5e7eb;padding-bottom:.2em}
+code,pre{background:#f3f4f6;border-radius:4px;padding:2px 5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+nav a{margin-right:14px}.muted{color:#6b7280;font-size:.9em}
+</style>
+</head>
+<body>
+<h1>NORA for TerraMaster TOS 7</h1>
+<p class="muted">Package 1.4.15 (upstream 1.4.15) · publisher Venel · license of the application: MIT</p>
+<nav><a href="#usage">How to use</a><a href="#details">Technical details</a><a href="#privacy">Privacy policy</a><a href="#support">Support</a></nav>
+<p>NORA is a self-hosted artifact registry and pull-through cache in one small binary: Docker (OCI), Maven, npm, PyPI, Cargo, Go modules, raw files and more, with a web UI, API tokens, curation rules and an audit log. No database is needed.</p>
+<h2>Features</h2>
+<ul>
+<li>Registry and pull-through cache for Docker (OCI), Maven, npm, PyPI, Cargo, Go and raw files</li>
+<li>Published packages are never replaced by an upstream package of the same name</li>
+<li>Curation: allowlist, blocklist, minimum release age, quarantine</li>
+<li>Web UI, API tokens with read/write/admin roles, audit log, Prometheus metrics</li>
+<li>Authentication enabled by default in this package (htpasswd, bcrypt)</li>
+</ul>
+<h2 id="usage">How to use</h2>
+<ol>
+<li>Install DockerEngine from the TOS App Center if it is not installed yet, then install NORA.</li>
+<li>Open the app from the TOS desktop or go to <code>http://&lt;NAS-IP&gt;:14000/ui/</code>.</li>
+<li>On first start the package creates the user <code>admin</code> with a random password, stored in <code>config/admin-password</code> in the app data folder (DockerAppData/nora). Read it with the TOS file manager and sign in to the web UI at <code>http://&lt;NAS-IP&gt;:14000/ui/</code>.</li>
+<li>Edit <code>config/config.toml</code> and set <code>public_url = "http://&lt;NAS-IP&gt;:14000"</code> so Docker, npm and other clients on your network get correct links, then restart the app.</li>
+<li>Create API tokens in the web UI for CI or package managers. Examples: <code>npm config set registry http://&lt;NAS-IP&gt;:14000/npm/</code>, <code>pip install --index-url http://&lt;NAS-IP&gt;:14000/simple/ requests</code>.</li>
+<li>To add users, append bcrypt lines to <code>config/users.htpasswd</code> (for example with <code>htpasswd -nbB user password</code>) and restart.</li>
+</ol>
+<h2 id="details">Technical details</h2>
+<ul>
+<li>Docker image: <code>getnora/nora:1.4.15</code> from Docker Hub, pinned by digest for x86_64 and aarch64.</li>
+<li>Runs as non-root UID:GID <code>101:102</code>; no privileged mode, no host network.</li>
+<li>Ports (NAS → container):<ul>
+<li>14000 → 4000 (web interface, http)</li>
+</ul></li>
+<li>Data folders (NAS → container):<ul>
+<li>DockerAppData/nora/config → /config</li>
+<li>DockerAppData/nora/data → /data</li>
+</ul></li>
+<li>No timezone is forced: the app uses the NAS timezone.</li>
+</ul>
+<h2 id="privacy">Privacy policy</h2>
+<p class="muted">Last updated: 2026-12-17. The same text is kept in <a href="https://github.com/v3nel/tos-nora/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
+<h3>1. Who is responsible</h3>
+<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author (Venel) runs no server for it and receives no data: no telemetry, analytics or crash reports are added.</p>
+<h3>2. What is stored, and where</h3>
+<ul>
+<li>Packages and images you publish, and copies of upstream packages cached through the proxy.</li>
+<li>User names with bcrypt password hashes (users.htpasswd), API tokens, and an audit log of registry actions.</li>
+<li>DockerAppData/nora/config (mounted at /config): config.toml, users.htpasswd and the generated admin-password (mode 600)</li>
+<li>DockerAppData/nora/data (mounted at /data): stored and cached artifacts, API tokens</li>
+</ul>
+<h3>3. Retention period</h3>
+<p>Data is kept on your NAS until you delete it in the application or remove the application data folder. Container logs are rotated automatically (3 files of 10 MB). Uninstalling keeps the data folder unless you choose to delete the application data; then it is removed.</p>
+<h3>4. Your rights</h3>
+<p>You can access, export, correct and delete the data directly: with the TOS file manager (folder DockerAppData/nora), inside the application, or by uninstalling with "delete data". If other people use your instance, you answer their requests (GDPR articles 15 to 21 where they apply).</p>
+<h3>5. Security measures</h3>
+<ul>
+<li>The containers run as a non-root user (UID:GID 101:102), with all Linux capabilities dropped and no-new-privileges set.</li>
+<li>No privileged mode, no host network, no Docker socket and no reserved TOS system port are used.</li>
+<li>The image is pulled from Docker Hub and pinned by digest (getnora/nora:1.4.15).</li>
+<li>Authentication is enabled by default: a random admin password is generated on first start and stored with mode 600; passwords are stored as bcrypt hashes.</li>
+<li>Keep the NAS and the app updated, use strong passwords, and do not expose the port to the Internet without an HTTPS reverse proxy.</li>
+</ul>
+<h3>6. Sharing with third parties</h3>
+<p>The package shares nothing. Network connections made by the application:</p>
+<ul>
+<li>When a client asks for a package that is not cached, NORA downloads it from the upstream registry of that format (for example Docker Hub, Maven Central, registry.npmjs.org, PyPI, crates.io, proxy.golang.org). Only the package name and version requested are sent.</li>
+<li>No data is sent to the package author or to any analytics service.</li>
+</ul>
+<h3>7. Deletion channel and contact</h3>
+<ul>
+<li>Delete all data: App Center → NORA → Uninstall → delete application data, or delete DockerAppData/nora.</li>
+<li>Package or policy questions: <a href="https://github.com/v3nel/tos-nora/issues">https://github.com/v3nel/tos-nora/issues</a> (do not post personal data).</li>
+</ul>
+<h2 id="support">Support</h2>
+<ul>
+<li>Package: <a href="https://github.com/v3nel/tos-nora">https://github.com/v3nel/tos-nora</a></li>
+<li>Application (upstream): <a href="https://github.com/getnora-io/nora">https://github.com/getnora-io/nora</a> · issues: <a href="https://github.com/getnora-io/nora/issues">https://github.com/getnora-io/nora/issues</a></li>
+</ul>
+</body>
+</html>

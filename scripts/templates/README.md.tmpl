@@ -1,0 +1,61 @@
+# $name for TerraMaster TOS 7
+
+$summary
+
+TOS 7 App Center package (Docker, x86_64 and aarch64) of [$name]($official_url), published by $publisher.
+
+- Help and privacy policy (config.ini help link): $pages_url
+- Privacy policy: [PRIVACY.md](PRIVACY.md)
+- Web interface after install: $web
+
+## Features
+
+$features
+
+## How to use
+
+$usage
+
+## Package details
+
+| Item | Value |
+|---|---|
+| App ID | $app_id |
+| Package version | $version |
+| Image | $image (Docker Hub) |
+| Multi-arch index digest | $index_digest |
+| x86_64 digest | $digest_x86 |
+| aarch64 digest | $digest_arm |
+| User | $uid (non-root) |
+
+Ports (NAS → container):
+
+| NAS | Container | Use |
+|---|---|---|
+$ports
+
+Data folders:
+
+| NAS | Container | Content |
+|---|---|---|
+$volumes
+
+Archives (dist/):
+
+~~~
+$sha_x86  ${app_id}_x86_64.tar.gz
+$sha_arm  ${app_id}_aarch64.tar.gz
+~~~
+
+## Build and test
+
+~~~sh
+make build   # regenerate package/ and dist/ from tos7-spec.json + image-lock.json
+make test    # static checks, official TOSAppSelfTestingTool, live Docker smoke test
+~~~
+
+No timezone is set: the containers use the NAS timezone. No root, no privileged mode, no host network, no reserved TOS port.
+
+## License
+
+Packaging files: MIT, see [LICENSE](LICENSE). $name itself: $license, see [NOTICE](NOTICE).
