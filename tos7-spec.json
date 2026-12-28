@@ -3,7 +3,7 @@
   "name": "NORA",
   "image": "getnora/nora",
   "tag": "1.4.15",
-  "pkg_version": "1.4.15",
+  "pkg_version": "1.4.16",
   "license": "MIT",
   "copyright": "Copyright (c) 2026 The NORA Authors.",
   "official_url": "https://github.com/getnora-io/nora",

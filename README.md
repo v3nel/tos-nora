@@ -28,7 +28,7 @@ TOS 7 App Center package (Docker, x86_64 and aarch64) of [NORA](https://github.c
 | Item | Value |
 |---|---|
 | App ID | nora |
-| Package version | 1.4.15 |
+| Package version | 1.4.16 |
 | Image | getnora/nora:1.4.15 (Docker Hub) |
 | Multi-arch index digest | sha256:5462aa8f0fbfc97a644337fb001e06e8286ea86b8b6978bad4ffe751611b8e61 |
 | x86_64 digest | sha256:1aaa29b54d03ff1895143e140fc147aa91ba33b5225e9ac4a8adbadf6740416d |
@@ -51,8 +51,8 @@ Data folders:
 Archives (dist/):
 
 ~~~
-65b69a6bf083579f96ee6b17893beb6a52d5ca56894485f29e5be73878d83422  nora_x86_64.tar.gz
-2a56357f65d1ca49acaa584ea5a2edfc9336c9b212329c170657fc2697dbbe61  nora_aarch64.tar.gz
+34e7e7a4bfa9aa4cef0d933a0b90a22a97df02373956d61de4dfb82d9dfc61b0  nora_x86_64.tar.gz
+10331adad637226da559727548ba197b8aac19a35db5d8d16503595f9faacc6e  nora_aarch64.tar.gz
 ~~~
 
 ## Build and test
