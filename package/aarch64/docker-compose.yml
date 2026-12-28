@@ -16,6 +16,7 @@ services:
       - -c
       - |
         set -eu
+        umask 077
         trap 'exit 0' TERM INT
         if [ ! -s /config/users.htpasswd ]; then
           umask 077
@@ -35,6 +36,8 @@ services:
       timeout: 3s
       retries: 30
       start_period: 1s
+    init: true
+    stop_grace_period: 30s
     cap_drop:
       - ALL
     security_opt:
@@ -63,6 +66,7 @@ services:
       - -c
       - |
         set -eu
+        umask 077
         if [ ! -s /config/config.toml ]; then
           cp /etc/nora/config.toml /config/config.toml.tmp
           mv /config/config.toml.tmp /config/config.toml
@@ -85,6 +89,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    init: true
+    stop_grace_period: 30s
     cap_drop:
       - ALL
     security_opt:

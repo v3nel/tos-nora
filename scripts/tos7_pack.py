@@ -167,7 +167,8 @@ def healthcheck_yaml(hc, image_cfg, indent=4):
 
 def hardening(limits, indent=4):
     pad = " " * indent
-    return (f"{pad}cap_drop:\n{pad}  - ALL\n{pad}security_opt:\n{pad}  - no-new-privileges:true\n"
+    return (f"{pad}init: true\n{pad}stop_grace_period: 30s\n"
+            f"{pad}cap_drop:\n{pad}  - ALL\n{pad}security_opt:\n{pad}  - no-new-privileges:true\n"
             f"{pad}logging:\n{pad}  driver: json-file\n{pad}  options:\n{pad}    max-size: \"10m\"\n{pad}    max-file: \"3\"\n"
             f"{pad}deploy:\n{pad}  resources:\n{pad}    limits:\n{pad}      cpus: \"{limits['cpus']}\"\n{pad}      memory: {limits['memory']}\n")
 
@@ -189,7 +190,7 @@ def render_compose(s, lock, platform):
         sref = f"{lock['setup_image']['repository']}:{lock['setup_image']['tag']}@{lock['setup_image']['platforms'][platform]['manifest_digest']}"
         wanted = st.get("volumes", [x["host_subpath"] for x in s["volumes"]])
         svols = [f"{root}/{v['host_subpath']}:{v['container_path']}" for v in s["volumes"] if v["host_subpath"] in wanted]
-        script = "set -eu\ntrap 'exit 0' TERM INT\n" + st["script"].rstrip("\n") + "\nwhile true; do\n  sleep 3600 &\n  wait $!\ndone\n"
+        script = "set -eu\numask 077\ntrap 'exit 0' TERM INT\n" + st["script"].rstrip("\n") + "\nwhile true; do\n  sleep 3600 &\n  wait $!\ndone\n"
         y = (f"  {a}-setup:\n    image: {sref}\n    container_name: {a}-setup\n    restart: unless-stopped\n"
              f"    user: \"{lock['user']}\"\n" + seq("volumes", svols) +
              f"    command:\n      - /bin/sh\n      - -c\n      - {block(script, 8)}\n" +
@@ -206,7 +207,7 @@ def render_compose(s, lock, platform):
     if st:
         y += f"    depends_on:\n      {a}-setup:\n        condition: service_healthy\n"
     if s.get("init_script"):
-        y += "    entrypoint:\n      - /bin/sh\n      - -c\n      - " + block("set -eu\n" + s["init_script"], 8) + "\n"
+        y += "    entrypoint:\n      - /bin/sh\n      - -c\n      - " + block("set -eu\numask 077\n" + s["init_script"], 8) + "\n"
     else:
         if s.get("entrypoint"):
             y += seq("entrypoint", [q(x) for x in s["entrypoint"]])

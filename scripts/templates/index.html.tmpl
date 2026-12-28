@@ -29,7 +29,7 @@ $usage
 <h2 id="details">Technical details</h2>
 <ul>
 <li>Docker image: <code>$image</code> from Docker Hub, pinned by digest for x86_64 and aarch64.</li>
-<li>Runs as non-root UID:GID <code>$uid</code>; no privileged mode, no host network.</li>
+<li>Runs as non-root UID:GID <code>$uid</code> with <code>cap_drop: [ALL]</code>, <code>no-new-privileges:true</code>, <code>init: true</code>; no privileged mode, no host network.</li>
 <li>Ports (NAS → container):<ul>
 $ports
 </ul></li>
@@ -40,30 +40,38 @@ $volumes
 </ul>
 <h2 id="privacy">Privacy policy</h2>
 <p class="muted">Last updated: $date. The same text is kept in <a href="$repo_url/blob/main/PRIVACY.md">PRIVACY.md</a>.</p>
-<h3>1. Who is responsible</h3>
-<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author ($publisher) runs no server for it and receives no data: no telemetry, analytics or crash reports are added.</p>
+<h3>1. Who is responsible (Data Controller)</h3>
+<p>The app is self-hosted on your NAS. You are the only controller of its data. The package author ($publisher) runs no server for it and receives no data: no telemetry, analytics, or crash reports are added.</p>
 <h3>2. What is stored, and where</h3>
 <ul>
 $stored
 </ul>
 <h3>3. Retention period</h3>
-<p>$retention Uninstalling keeps the data folder unless you choose to delete the application data; then it is removed.</p>
-<h3>4. Your rights</h3>
-<p>You can access, export, correct and delete the data directly: with the TOS file manager (folder DockerAppData/$app_id), inside the application, or by uninstalling with "delete data". If other people use your instance, you answer their requests (GDPR articles 15 to 21 where they apply).</p>
+<p>$retention Uninstalling keeps the data folder unless you choose to delete the application data; when you do, it is permanently removed.</p>
+<h3>4. Your rights &amp; self-service procedure (Access, Rectification, Export, Deletion)</h3>
+<ul>
+<li><strong>Access</strong>: Open the application UI or browse <code>/Volume1/DockerAppData/$app_id</code> in the TOS File Manager.</li>
+<li><strong>Rectification (Correction)</strong>: Edit records directly in the application UI or edit config files in <code>/Volume1/DockerAppData/$app_id</code>.</li>
+<li><strong>Portability (Export)</strong>: Export from the application UI or copy <code>/Volume1/DockerAppData/$app_id</code> via TOS File Manager.</li>
+<li><strong>Erasure (Deletion)</strong>: Delete items in the UI, or uninstall with "Delete application data" in App Center, or remove <code>/Volume1/DockerAppData/$app_id</code>.</li>
+</ul>
+<p>If other users access your NAS instance, you are responsible for answering their requests (GDPR Articles 15–21 where applicable).</p>
 <h3>5. Security measures</h3>
 <ul>
 $security
+<li>Container runs as non-root with <code>cap_drop: [ALL]</code>, <code>no-new-privileges:true</code>, <code>init: true</code>, and restrictive file permissions on generated secrets.</li>
 <li>Keep the NAS and the app updated, use strong passwords, and do not expose the port to the Internet without an HTTPS reverse proxy.</li>
 </ul>
-<h3>6. Sharing with third parties</h3>
-<p>The package shares nothing. Network connections made by the application:</p>
+<h3>6. Third-party APIs &amp; data sharing</h3>
+<p>The TOS 7 package shares nothing with third parties. Outbound network connections and third-party APIs used by the application:</p>
 <ul>
 $network
 </ul>
+<p class="muted">If no external services are listed above, the application operates 100% locally with zero third-party API calls or external data transfers.</p>
 <h3>7. Deletion channel and contact</h3>
 <ul>
-<li>Delete all data: App Center → $name → Uninstall → delete application data, or delete DockerAppData/$app_id.</li>
-<li>Package or policy questions: <a href="$repo_url/issues">$repo_url/issues</a> (do not post personal data).</li>
+<li><strong>Deletion channel</strong>: App Center → $name → Uninstall → delete application data, or delete <code>/Volume1/DockerAppData/$app_id</code> in TOS File Manager.</li>
+<li><strong>Package or policy questions</strong>: <a href="$repo_url/issues">$repo_url/issues</a> (do not post personal data).</li>
 </ul>
 <h2 id="support">Support</h2>
 <ul>

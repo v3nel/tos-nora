@@ -135,6 +135,24 @@ def static_checks(repo, r):
         c = comment_in_sequences(text)
         r.ok(c is None, f"{tag}no comments inside volumes/ports (9.3 rule 3)", c or "")
         r.ok(re.search(r"^\s*- \.?/?\.\./", text, re.M) is None, f"{tag}no parent-relative mounts")
+        # --- Upgraded static checks (F3, S1/S2/S5/S6/S7/S11, F10) ---
+        r.ok(re.search(r"^\s+init:\s*true\b", text, re.M) is not None, f"{tag}compose has init: true (F3)")
+        r.ok(re.search(r"^\s+stop_grace_period:\s*\S+", text, re.M) is not None, f"{tag}compose has stop_grace_period (F3)")
+        r.ok(re.search(r'^\s+user:\s*["\']?(?!0:|root)[^\s"\']+', text, re.M) is not None, f"{tag}compose sets non-root user (S1)")
+        r.ok(re.search(r"^\s+cap_drop:\s*\n\s+-\s*ALL\b", text, re.M) is not None, f"{tag}compose sets cap_drop: [ALL] (S11)")
+        r.ok("no-new-privileges:true" in text, f"{tag}compose sets no-new-privileges:true (S11)")
+        sens_mount = re.search(r'^\s+-\s*["\']?(/etc|/root|/boot|/proc|/sys|/dev|/var/run/docker\.sock)(:|/|\s|$)', text, re.M)
+        r.ok(sens_mount is None, f"{tag}no sensitive host mounts (S7)", sens_mount.group(0).strip() if sens_mount else "")
+        img_lines = [m.group(1).strip().strip('"\'') for m in re.finditer(r"^\s+image:\s*(.+)$", text, re.M)]
+        for img in img_lines:
+            norm_img = img[10:] if img.startswith("docker.io/") else img
+            m_img = re.fullmatch(r"([a-z0-9._-]+(?:/[a-z0-9._-]+)?):([A-Za-z0-9._-]+)@(sha256:[0-9a-f]{64})", norm_img)
+            r.ok(bool(m_img) and m_img.group(2) != "latest", f"{tag}image pinned tag@sha256 from Docker Hub (S5)", img)
+        hc_secret = re.findall(r'^\s+-\s*["\']?([A-Z0-9_]*(?:PASSWORD|PASSWD|SECRET|API_KEY|ACCESS_KEY|PRIVATE_KEY|TOKEN))=([^\s"\']*)', text, re.M)
+        bad_secrets = [f"{k}=" for k, v in hc_secret if not k.endswith(("_FILE", "_PATH", "_URL", "_HEADER", "_NAME"))]
+        r.ok(not bad_secrets, f"{tag}no hardcoded credentials in environment (S6)", ", ".join(bad_secrets))
+        echo_secret = re.search(r"\b(echo|printf)\b[^\n]*(SECRET|PASSWORD|TOKEN|PRIVATE_KEY|API_KEY)", text)
+        r.ok(echo_secret is None, f"{tag}wrapper does not echo secrets to logs (F10)", echo_secret.group(0)[:80] if echo_secret else "")
         try:
             cj = compose_json(d / "docker-compose.yml")
             if cj is None:
@@ -197,13 +215,26 @@ def static_checks(repo, r):
         h, f = line.split()
         r.ok(hashlib.sha256((repo / f).read_bytes()).hexdigest() == h, f"SHA256SUMS {f}")
     pv = (repo / "PRIVACY.md").read_text().lower()
-    for sec in ("retention", "your rights", "security measures", "sharing with third parties", "deletion channel"):
+    for sec in ("retention", "your rights", "security measures", "third-part", "deletion channel"):
         r.ok(sec in pv, f"PRIVACY.md section '{sec}' (C4)")
     ix = (repo / "docs/index.html").read_text()
     lx = ix.lower()
     r.ok("<script" not in lx and not re.search(r"<(link|img|iframe)[^>]+(src|href)=\"https?://", lx) and "@import" not in lx,
          "docs/index.html self-contained (no JS/external assets)")
     r.ok("how to use" in lx and "privacy policy" in lx and "retention" in lx and "deletion" in lx, "docs/index.html has usage + full privacy policy")
+    for req_doc in ("LICENSE", "NOTICE", "README.md"):
+        dp = repo / req_doc
+        r.ok(dp.is_file() and dp.stat().st_size > 20, f"{req_doc} present and non-empty (C2/C10)")
+    r.ok((repo / "docs" / ".nojekyll").is_file(), "docs/.nojekyll present for GitHub Pages (P2)")
+    for kw in ("access", "deletion", "third-part"):
+        r.ok(kw in pv, f"PRIVACY.md covers '{kw}' (C7/C8)")
+    r.ok(("rectification" in pv or "correction" in pv), "PRIVACY.md covers rectification/correction (C7)")
+    r.ok(("third-part" in lx or "third part" in lx) and ("rectification" in lx or "correction" in lx), "docs/index.html covers C7/C8 rights & third-party sharing")
+    import shutil as _shutil
+    if _shutil.which("trivy"):
+        r.add("PASS", "trivy available for CVE scan (T1/S10)")
+    else:
+        r.add("WARN", "trivy not installed (T1/S10)", "check Docker Hub for latest stable multi-arch tag before submission")
     return lock, spec
 
 

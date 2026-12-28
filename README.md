@@ -51,8 +51,8 @@ Data folders:
 Archives (dist/):
 
 ~~~
-ce8fb1de65adc068193e83ac25007e478df3a2d7b049f7123593764fbcdea411  nora_x86_64.tar.gz
-76a37c855a215fb7c82f1b12d04ccaa3c18430d47893f648660bd1e1820dd3ed  nora_aarch64.tar.gz
+65b69a6bf083579f96ee6b17893beb6a52d5ca56894485f29e5be73878d83422  nora_x86_64.tar.gz
+2a56357f65d1ca49acaa584ea5a2edfc9336c9b212329c170657fc2697dbbe61  nora_aarch64.tar.gz
 ~~~
 
 ## Build and test
